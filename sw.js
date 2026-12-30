@@ -1,6 +1,6 @@
 // sw.js - Service Worker for Fresh Adat PWA
 
-const CACHE_NAME = 'fresh-adat-v6';
+const CACHE_NAME = 'fresh-adat-v12';
 const urlsToCache = [
   '/',
   '/index.html',

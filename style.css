@@ -3430,6 +3430,21 @@ body.cart-not-empty .bottom-nav-bar {
   gap: 12px;
 }
 .deals-grid .product-card { min-width: 0; }
+
+.product-delivery-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  border-top: 1px dashed #cbd9ce;
+  padding: 0.55rem 0.4rem;
+  background: #f1f8f3;
+  color: #195d39;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
 .home-slideshow .slideshow-dots button { border: 0; padding: 0; }
 .home-slideshow .slide-cta { text-decoration: none; }
 

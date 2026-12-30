@@ -707,7 +707,11 @@ function createProductCard(p, showQtyControls = true, offerId = null) {
   } else {
     cardHtml += `<div class="square-qty-box"><button class="qty-square-btn" data-id="${p.id}" data-unit="${defaultUnit}" data-delta="-1"><i class="fas fa-minus"></i></button><span class="qty-square-value">${qty}</span><button class="qty-square-btn" data-id="${p.id}" data-unit="${defaultUnit}" data-delta="1"><i class="fas fa-plus"></i></button></div>`;
   }
-  cardHtml += `</div></div>`;
+  cardHtml += '</div>';
+  if (p.tomorrowDelivery) {
+    cardHtml += '<div class="product-delivery-label"><i class="fas fa-truck" aria-hidden="true"></i> Tomorrow delivery</div>';
+  }
+  cardHtml += '</div>';
   return cardHtml;
 }
 
@@ -3379,7 +3383,8 @@ function loadProductsAndOffers(baseUrl) {
     { sheet: 'Sheet19', category: 'personal-care', isOrganic: false },   // ← NEW
     { sheet: 'Sheet2', category: null, isOrganic: true },
     { sheet: 'Sheet4', category: 'cut-vegetable', isOrganic: false },
-    { sheet: 'Sheet20', category: 'cleaners-and-repellents', isOrganic: false }
+    { sheet: 'Sheet20', category: 'cleaners-and-repellents', isOrganic: false },
+    { sheet: 'Sheet21', category: 'tomorrow-delivery', isOrganic: false, tomorrowDelivery: true }
   ];
 
   const fetchPromises = sheetMapping.map(({ sheet }) =>
@@ -3400,7 +3405,7 @@ function loadProductsAndOffers(baseUrl) {
 
     readCategoryDisplayRows(Array.isArray(sheet5Data) ? sheet5Data : []);
 
-    const processSheet = (rows, startId, defaultCategory, isOrganic) => {
+    const processSheet = (rows, startId, defaultCategory, isOrganic, tomorrowDelivery) => {
       return (Array.isArray(rows) ? rows : []).filter(item => {
         if (!item || !String(item.Name || '').trim()) {
           return false;
@@ -3412,6 +3417,9 @@ function loadProductsAndOffers(baseUrl) {
         return true;
       }).map((item, idx) => {
         let category = defaultCategory;
+        if (tomorrowDelivery) {
+          category = String(item.Category || '').trim().toLowerCase() || defaultCategory;
+        }
         if (defaultCategory === null) {
           category = (item.Category || 'organic').trim().toLowerCase();
         }
@@ -3455,6 +3463,7 @@ function loadProductsAndOffers(baseUrl) {
           showOnHomeRaw: item.ShowOnHome || '',
           offer: (item.ShowOnHome || '').toLowerCase().startsWith('yes'),
           isOrganic: isOrganic,
+          tomorrowDelivery,
           tags: tags.toLowerCase(),
           label: item.Label || '',
           qty: productQty,
@@ -3468,9 +3477,9 @@ function loadProductsAndOffers(baseUrl) {
     let allProducts = [];
     let idCounter = 1;
 
-    sheetMapping.forEach(({ sheet, category, isOrganic }, idx) => {
+    sheetMapping.forEach(({ category, isOrganic, tomorrowDelivery = false }, idx) => {
       const rows = productSheets[idx];
-      const productsFromSheet = processSheet(rows, idCounter, category, isOrganic);
+      const productsFromSheet = processSheet(rows, idCounter, category, isOrganic, tomorrowDelivery);
       allProducts.push(...productsFromSheet);
       idCounter += productsFromSheet.length + 100;
     });
