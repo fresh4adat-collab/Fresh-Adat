@@ -249,8 +249,14 @@ function getDistanceKm(lat1, lon1, lat2, lon2) {
 }
 
 // ========== ✅ getImageUrl with hyphen/space variations ==========
+const READY_TO_COOK_CATEGORY = 'Cut Vegetables';
+const READY_TO_COOK_IMAGE_KEY = 'ready-to-cook';
+
 function getImageUrl(key) {
   const lowerKey = key.toLowerCase();
+  if (lowerKey === READY_TO_COOK_CATEGORY.toLowerCase() && imageMap[READY_TO_COOK_IMAGE_KEY]) {
+    return imageMap[READY_TO_COOK_IMAGE_KEY];
+  }
   if (imageMap[lowerKey]) return imageMap[lowerKey];
   const altKey = lowerKey.replace(/-/g, ' ');
   if (imageMap[altKey]) return imageMap[altKey];
@@ -674,12 +680,13 @@ function createProductCard(p, showQtyControls = true, offerId = null) {
   const isOutOfStock = (p.qty === 0);
   const imageUrl = getProductImageUrl(p);
   const hasMultipleUnits = units.length > 1;
+  const label = String(p.label ?? '').trim();
+  const showLabel = label && !/^(cut|nadan)$/i.test(label);
 
   const imgHtml = `<div class="product-img">
     <img src="${imageUrl}" alt="${p.name}" loading="lazy">
     ${p.isOrganic ? '<span class="organic-label">🌿 Organic</span>' : ''}
-    ${isCutVegetable(p.category) ? '<span class="cut-label">✂️ Cut</span>' : ''}
-    ${p.label ? `<div class="product-label-badge">${escapeHtml(p.label)}</div>` : ''}
+    ${showLabel ? `<div class="product-label-badge">${escapeHtml(label)}</div>` : ''}
     ${isOutOfStock ? '<div class="out-of-stock-overlay">Out of Stock</div>' : ''}
   </div>`;
 
@@ -1133,7 +1140,7 @@ const homeCategoryTiles = [
     ['ice-cream', 'Ice Cream & Frozen Dessert'],
     ['rice', 'Rice'],
     ['oils', 'Oils'],
-    ['Cut Vegetables', 'Cut Vegetables'],
+    [READY_TO_COOK_CATEGORY, 'Ready to Cook'],
     ['organic', 'Organic'],
     ['powders', 'Powders'],
     ['personal-care', 'Personal Care'],
@@ -1170,6 +1177,7 @@ function getFeaturedCategories() {
   }
 
   const categoriesByName = new Map(getCategoryList().slice(2).map(category => [category.toLowerCase(), category]));
+  categoriesByName.set(READY_TO_COOK_IMAGE_KEY, READY_TO_COOK_CATEGORY);
   return [...new Set(featuredCategoryNames.map(name => categoriesByName.get(name)).filter(Boolean))].slice(0, 11);
 }
 
@@ -1555,7 +1563,7 @@ function renderCategoryProducts(categoryProducts) {
 }
 
 function productBelongsToCategory(product, category) {
-  if (category === 'Cut Vegetables') return isCutVegetable(product.category);
+  if (category === READY_TO_COOK_CATEGORY) return isCutVegetable(product.category);
   if (category === 'organic') return product.isOrganic || product.category === 'organic';
   return product.category === category;
 }
