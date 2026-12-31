@@ -107,6 +107,15 @@
         <section class="home-categories-section" aria-label="Shop by category">
             <div class="home-categories-grid" id="homeCategoriesGrid"></div>
         </section>
+                                                
+
+        
+
+
+
+        
+
+
         <section class="home-horizontal-section" id="popularProductsSection" hidden>
             <div class="carousel-header"><h3>Fresh Picks</h3></div>
             <div class="horizontal-scroll-wrapper" id="popularProductsSlider"></div>
@@ -117,6 +126,17 @@
         <section class="home-deals-section" id="moreHomeProductsSection" hidden>
             <div class="carousel-header"><h3>More Fresh Picks</h3></div>
             <div class="deals-grid" id="moreHomeProductsGrid"></div>
+        </section>
+        <section class="rally-promo rally-kids-promo" aria-label="Fresh Adat Rally kids arcade game">
+            <div class="rally-kids-scene" aria-hidden="true"><span class="rally-kids-sun">☀</span><span class="rally-kids-car">🚙</span><span class="rally-kids-star">✦</span></div>
+            <div class="rally-promo-badge" aria-hidden="true">🏁</div>
+            <div class="rally-promo-copy">
+                <span class="rally-eyebrow">FRESH ADAT MINI RACERS</span>
+                <h2>Ready, set, Fresh!</h2>
+                <p>Race the sunny country road, collect 5 fresh parcels, and bring them safely home!</p>
+                <span class="rally-kids-mission">⭐ Your mission: 5 parcels · 720 m</span>
+            </div>
+            <button class="rally-launch" id="openDeliveryGame" type="button">Let’s race! <span aria-hidden="true">→</span></button>
         </section>
     </div>
     <h1 class="category-title" id="categoryTitle" tabindex="-1" hidden></h1>
@@ -446,5 +466,35 @@
     <script src="database-config.js"></script>
     <script src="database.js"></script>
     <script src="script.js"></script>
+    
+<dialog id="deliveryGameDialog" class="rally-dialog" aria-labelledby="deliveryGameTitle">
+            <div class="rally-panel">
+                <button class="rally-close" id="closeDeliveryGame" type="button" aria-label="Close game">×</button>
+                <div class="rally-heading">
+                    <div><span class="rally-eyebrow">FRESH ADAT ARCADE · RALLY 01</span><h2 id="deliveryGameTitle">Fresh Rally</h2></div>
+                    <span class="rally-live"><i></i> ARCADE RUN</span>
+                </div>
+                <div class="rally-hud" aria-live="polite">
+                    <div><span>DISTANCE</span><strong id="deliveryGameScore">0 m</strong></div>
+                    <div><span>FRESH PARCELS</span><strong id="deliveryGameParcels">0 / 5</strong></div>
+                    <div><span>CAR CONDITION</span><strong id="deliveryGameDamage">♥♥♥</strong></div>
+                    <div><span>SPEED</span><strong id="deliveryGameSpeed">0 km/h</strong></div>
+                </div>
+                <div class="rally-progress"><span id="deliveryGameProgress"></span></div>
+                <div class="rally-world">
+                    <canvas id="deliveryGameCanvas" class="rally-canvas" width="900" height="600" aria-label="Arcade racing game. Steer the Fresh Adat car, collect parcels and avoid traffic and crates."></canvas>
+                    <div class="rally-overlay" id="deliveryGameOverlay">
+                        <div class="rally-overlay-card"><span class="rally-overlay-kicker">YOUR NEXT DELIVERY</span><h3 id="deliveryGameOverlayTitle">Fresh Rally</h3><p id="deliveryGameOverlayText">Collect 5 parcels in 720 m. Use wheel + pedals, or W / S / A / D. Three bumps ends the race.</p><button class="rally-start" id="deliveryGameStart" type="button">Start race</button></div>
+                    </div>
+                </div>
+                <div class="rally-inputs" aria-label="Racing controls">
+                    <button id="deliveryGameAccelerator" class="rally-pedal rally-accelerator" type="button" aria-label="Hold accelerator to increase speed"><span class="pedal-icon">▲</span><strong>ACCELERATOR</strong><small>HOLD TO GO</small></button>
+                    <div class="rally-wheel-control"><span>STEERING</span><button id="deliveryGameWheel" class="rally-wheel" type="button" aria-label="Steering wheel. Drag left or right to steer; use A and D on keyboard."><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="wheel-rim" cx="50" cy="50" r="42"/><circle class="wheel-inner" cx="50" cy="50" r="28"/><path class="wheel-spoke" d="M50 49 L50 12 M46 52 L24 76 M54 52 L76 76 M50 50 L50 71"/><circle class="wheel-hub" cx="50" cy="50" r="10"/><path class="wheel-mark" d="M50 7v9"/></svg></button><small>DRAG LEFT / RIGHT</small></div>
+                    <button id="deliveryGameBrake" class="rally-pedal rally-brake" type="button" aria-label="Hold brake to slow down or stop"><span class="pedal-icon">▼</span><strong>BRAKE</strong><small>HOLD TO SLOW</small></button>
+                </div>
+                <p class="rally-message" id="deliveryGameMessage" role="status">Touch: wheel + pedal · W go · S brake · A / D steer</p>
+            </div>
+        </dialog>
+    <script src="delivery-drive.js"></script>
 </body>
 </html>
